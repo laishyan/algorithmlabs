@@ -1,5 +1,3 @@
-"""Order tasks so that each prerequisite comes first."""
-
 from collections import deque
 
 
@@ -8,7 +6,6 @@ def topological_sort(graph: dict[str, list[str]]) -> list[str]:
     for task in graph:
         remaining[task] = 0
 
-    # Count how many prerequisites each task has.
     for task in graph:
         for next_task in graph[task]:
             remaining[next_task] += 1
@@ -39,4 +36,4 @@ if __name__ == "__main__":
         "Cool": ["Decorate"],
         "Decorate": [],
     }
-    print(topological_sort(tasks))  # Mix, Bake, Cool, Decorate
+    print(topological_sort(tasks))

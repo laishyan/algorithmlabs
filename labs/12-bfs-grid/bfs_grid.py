@@ -1,5 +1,3 @@
-"""Find the fewest steps from top left to bottom right. A 1 is a wall."""
-
 from collections import deque
 
 
@@ -9,7 +7,7 @@ def shortest_path(grid: list[list[int]]) -> int:
 
     rows = len(grid)
     columns = len(grid[0])
-    queue = deque([(0, 0, 0)])  # row, column, steps
+    queue = deque([(0, 0, 0)])
     visited = {(0, 0)}
     directions = [(1, 0), (-1, 0), (0, 1), (0, -1)]
 
@@ -26,7 +24,7 @@ def shortest_path(grid: list[list[int]]) -> int:
                     visited.add((r, c))
                     queue.append((r, c, steps + 1))
 
-    return -1  # No path exists.
+    return -1
 
 
 if __name__ == "__main__":
@@ -35,4 +33,4 @@ if __name__ == "__main__":
         [0, 0, 0],
         [1, 1, 0],
     ]
-    print(shortest_path(grid))  # 4
+    print(shortest_path(grid))

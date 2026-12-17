@@ -1,5 +1,3 @@
-"""Visit nearby nodes first, one level at a time."""
-
 from collections import deque
 
 
@@ -14,7 +12,6 @@ def bfs(graph: dict[str, list[str]], start: str) -> list[str]:
 
         for neighbor in graph[node]:
             if neighbor not in visited:
-                # Mark it now so it only enters the queue once.
                 visited.add(neighbor)
                 queue.append(neighbor)
 
@@ -29,4 +26,4 @@ if __name__ == "__main__":
         "D": ["B"],
         "E": ["C"],
     }
-    print(bfs(graph, "A"))  # A, B, C, D, E
+    print(bfs(graph, "A"))

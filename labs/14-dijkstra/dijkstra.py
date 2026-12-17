@@ -1,5 +1,3 @@
-"""Find distances from one start node using nonnegative edge weights."""
-
 from math import inf
 
 
@@ -9,7 +7,6 @@ def dijkstra(graph: list[list[tuple[int, int]]], start: int) -> list[float]:
     visited = set()
 
     while True:
-        # Pick the closest unvisited node.
         closest = None
         best = inf
         for node in range(len(graph)):
@@ -30,11 +27,10 @@ def dijkstra(graph: list[list[tuple[int, int]]], start: int) -> list[float]:
 
 
 if __name__ == "__main__":
-    # Each pair is (neighbor, weight).
     graph = [
         [(1, 4), (2, 1)],
         [(3, 1)],
         [(1, 2)],
         [],
     ]
-    print(dijkstra(graph, 0))  # [0, 3, 1, 4]
+    print(dijkstra(graph, 0))

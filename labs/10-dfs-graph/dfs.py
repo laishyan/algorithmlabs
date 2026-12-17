@@ -1,6 +1,3 @@
-"""Follow each branch as far as possible before going back."""
-
-
 def dfs(graph: dict[str, list[str]], start: str) -> list[str]:
     visited = set()
     order = []
@@ -25,4 +22,4 @@ if __name__ == "__main__":
         "D": ["B"],
         "E": ["C"],
     }
-    print(dfs(graph, "A"))  # A, B, D, C, E
+    print(dfs(graph, "A"))
